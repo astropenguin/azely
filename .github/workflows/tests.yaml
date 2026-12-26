@@ -20,16 +20,15 @@ jobs:
       fail-fast: false
       matrix:
         env:
-          - python3.10-bookworm
-          - python3.11-bookworm
-          - python3.12-bookworm
-          - python3.13-bookworm
-          - python3.14-bookworm
-          - python3.15-bookworm
+          - python3.11-trixie
+          - python3.12-trixie
+          - python3.13-trixie
+          - python3.14-trixie
+          - python3.15-trixie
     steps:
       - uses: actions/checkout@v4
       - run: uv sync --frozen
-      - run: black --check ${PYTHON_DIRS}
-      - run: pyright ${PYTHON_DIRS}
+      - run: ruff format --check ${PYTHON_DIRS}
+      - run: ty check ${PYTHON_DIRS}
       - run: pytest -v tests
       - run: docs/build
