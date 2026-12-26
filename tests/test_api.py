@@ -4,7 +4,7 @@ from io import StringIO
 # dependencies
 import azely
 import pandas as pd
-from pandas.testing import assert_frame_equal
+from pandas.testing import assert_frame_equal, assert_series_equal
 from pytest import approx, mark
 
 # constants
@@ -192,3 +192,25 @@ def test_calc_altaz() -> None:
     )
     assert df.az.tolist() == approx([135.0] * 4)
     assert df.el.tolist() == approx([60.0] * 4)
+
+
+def test_separation() -> None:
+    left = azely.AzEl(
+        index=pd.date_range("2020-02-01 09:00", periods=3, freq="1h", tz="Asia/Tokyo"),
+        data={"az": [0.0, 0.0, 0.0], "el": [0.0, 0.0, 30.0]},
+    )
+    right = azely.AzEl(
+        index=pd.date_range("2020-02-01 01:00", periods=3, freq="1h", tz="UTC"),
+        data={"az": [90.0, 180.0, 0.0], "el": [0.0, 60.0, 0.0]},
+    )
+    expected = pd.Series(
+        index=pd.date_range("2020-02-01 09:00", periods=4, freq="1h", tz="Asia/Tokyo"),
+        data=[float("nan"), 90.0, 90.0, float("nan")],
+        name="separation",
+    )
+    assert_series_equal(
+        left.separation(right),
+        expected,
+        check_freq=False,
+        check_index_type=False,
+    )
