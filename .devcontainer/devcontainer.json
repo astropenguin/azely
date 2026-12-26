@@ -24,6 +24,7 @@
                 "tombi-toml.tombi"
             ],
             "settings": {
+                "python.defaultInterpreterPath": "/usr/local/bin/python",
                 "ruff.importStrategy": "fromEnvironment",
                 "ty.importStrategy": "fromEnvironment",
                 "[python]": {
