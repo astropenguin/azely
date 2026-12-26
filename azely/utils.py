@@ -38,7 +38,7 @@ def cache(func: TCallable, table: str) -> TCallable:
         source = bound.arguments.get("source", None)
         query = bound.arguments.get("query", None)
 
-        if source is None or query is None or search(sep, query):
+        if source is None or not query or search(sep, query):
             return func(*args, **kwargs)
 
         with sync_toml(source) as doc:
