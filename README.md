@@ -17,10 +17,10 @@ For example, calculating and plotting the elevation of the Sun in Tokyo today ca
 ```python
 import azely
 
-azely.calc('Sun', 'Tokyo').el.plot(ylabel='Elevation (deg)', ylim=(0, 90))
+azely.calc("Sun", "Tokyo").el.plot(ylabel="Elevation (deg)", ylim=(0, 90))
 ```
 
-![one-liner.svg](https://raw.githubusercontent.com/astropenguin/azely/1.0.0/docs/_static/one-liner.svg)
+![one-liner.svg](https://raw.githubusercontent.com/astropenguin/azely/v1.1.0/docs/_static/one-liner.svg)
 
 ## Features
 
@@ -49,7 +49,7 @@ Parameter | Format and Description | Examples
 --- | --- | ---
 `location`| `''`: Current location inferred from your IP address (default; not cached). | `''`
 `location`| `'<name>'`: Name of the location to be searched online. | `'ALMA AOS'`, `'Tokyo'`
-`location`| `'<name>;<longitude>;<latitude>[;altitude]'`: Full location information (not cached). A dictionary is also accepted. | `'ASTE; -67.70d; -22.97d; 4860m'`, `{'name': 'ASTE', 'longitude': '-67.70d', 'latitude': '-22.97d', 'altitude': '4860m'}`
+`location`| `'<name>;<longitude>;<latitude>[;<altitude>]'`: Full location information (not cached). A dictionary is also accepted. | `'ASTE; -67.70d; -22.97d; 4860m'`, `{'name': 'ASTE', 'longitude': '-67.70d', 'latitude': '-22.97d', 'altitude': '4860m'}`
 `object` | `'<name>'`: Name of the object to be searched online. | `'Sun'`, `'3C 273'`
 `object` | `'<name>;<longitude>;<latitude>[;<frame>]'`: Full object information (not cached). A dictionary is also accepted. Frame defaults to `'icrs'`. | `'M42; 5h35m; -5d23m'`, `{'name': 'M42', 'longitude': '5h35m', 'latitude': '-5d23m'}`
 `time` | `''`: 00:00 today to 00:00 tomorrow at a 10-minute step (default; not cached). Timezone follows given location. | `''`
@@ -60,7 +60,7 @@ Parameter | Format and Description | Examples
 ```python
 import azely
 
-df = azely.calc('Sun', 'Tokyo', '2025-07-07 00:00 JST; in 12 hours; 1h')
+df = azely.calc("Sun", "Tokyo", "2025-07-07 00:00 JST; in 12 hours; 1h")
 print(df)
 ```
 
@@ -89,18 +89,18 @@ import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots(figsize=(12, 4))
 
-for obj in ('Sun', 'Sgr A*', 'M87', 'M104', 'Cen A'):
-    df = azely.calc(obj, 'ALMA AOS', '2017 April 11 UTC')
+for obj in ("Sun", "Sgr A*", "M87", "M104", "Cen A"):
+    df = azely.calc(obj, "ALMA AOS", "2017 April 11 UTC")
     df.el.plot(ax=ax, label=df.object.name)
 
-ax.set_title(f'Location: {df.location.name}')
-ax.set_ylabel('Elevation (deg)')
+ax.set_title(f"Location: {df.location.name}")
+ax.set_ylabel("Elevation (deg)")
 ax.set_ylim(0, 90)
-ax.grid(which='both')
+ax.grid(which="both")
 ax.legend()
 ```
 
-![multiple-objects.svg](https://raw.githubusercontent.com/astropenguin/azely/1.0.0/docs/_static/multiple-objects.svg)
+![multiple-objects.svg](https://raw.githubusercontent.com/astropenguin/azely/v1.1.0/docs/_static/multiple-objects.svg)
 
 ## Advanced Usage
 
@@ -117,24 +117,24 @@ from matplotlib.dates import DateFormatter
 fig, ax_jst = plt.subplots(figsize=(12, 4))
 ax_lst = ax_jst.twiny()
 
-for obj in ('M78', 'M87'):
-    df = azely.calc(obj, 'Tokyo', '2025-07-07')
+for obj in ("M78", "M87"):
+    df = azely.calc(obj, "Tokyo", "2025-07-07")
     df.el.plot(ax=ax_jst, label=df.object.name)
 
-ax_jst.set_title(f'Location: {df.location.name}')
-ax_jst.set_ylabel('Elevation (deg)')
+ax_jst.set_title(f"Location: {df.location.name}")
+ax_jst.set_ylabel("Elevation (deg)")
 ax_jst.set_ylim(0, 90)
-ax_jst.grid(which='both')
+ax_jst.grid(which="both")
 ax_jst.legend()
 ax_jst.margins(0)
 
 # plot invisible elevation for the LST axis
 df.in_lst().el.plot(ax=ax_lst, alpha=0)
-ax_lst.xaxis.set_major_formatter(DateFormatter('%H:%M'))
+ax_lst.xaxis.set_major_formatter(DateFormatter("%H:%M"))
 ax_lst.margins(0)
 ```
 
-![lst-axis.svg](https://raw.githubusercontent.com/astropenguin/azely/1.0.0/docs/_static/lst-axis.svg)
+![lst-axis.svg](https://raw.githubusercontent.com/astropenguin/azely/v1.1.0/docs/_static/lst-axis.svg)
 
 ### Cache and Custom Information
 
@@ -172,7 +172,7 @@ step = "1h"
 ```python
 import azely
 
-df = azely.calc('GC', 'ASTE', 'Weekly', source='user.toml')
+df = azely.calc("GC", "ASTE", "Weekly", source="user.toml")
 print(df)
 ```
 
@@ -194,27 +194,33 @@ America/Santiago
 [168 rows x 2 columns]
 ```
 
-## Migration Guide from 0.7.0 to 1.0.0
+### Notes on Location Search
+
+Locations are searched by [Nominatim](https://nominatim.org) (data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)) unless the `google_api` option (Google API key) is given.
+Please follow its [usage policy](https://operations.osmfoundation.org/policies/nominatim/): **the limit of one request per second is shared by all Azely users**, and bulk or periodic searches are restricted.
+Searched locations are cached by default, and full location information (`'<name>;<longitude>;<latitude>[;<altitude>]'`) does not need any search.
+
+## Migration Guide from 0.7.0 to 1.0.0 or Later
 
 Azely 1.0.0 includes several breaking changes.
 If you are migrating from Azely 0.7.0, please check the following changes.
 
-### The main function and its options have been renamed
+### The Main Function and Its Options Have Been Renamed
 
 - **0.7.0:** `azely.compute(object, site, time, view)`
-- **1.0.0:** `azely.calc(object, location, time)`
-    - The `site` options has been renamed to `location`.
+- **1.0.0 or later:** `azely.calc(object, location, time)`
+    - The `site` option has been renamed to `location`.
     - The `view` option has been removed. The timezone is inferred from the `location` or can be specified within the `time`.
-    - The default value settings via `config.toml` has been removed.
+    - The default value settings via `config.toml` have been removed.
 
-### The `in_lst` property of the output DataFrame has become a method
+### The `in_lst` Property of the Output DataFrame Has Become a Method
 
 - **0.7.0:** `df.in_lst` (and `df.in_utc`)
-- **1.0.0:** `df.in_lst()` (and `df.in_utc()`)
+- **1.0.0 or later:** `df.in_lst()` (and `df.in_utc()`)
 
-### The information cache has been totally changed
+### The Information Cache Has Been Totally Changed
 
 - The separate cache TOML files (`objects.toml`, `locations.toml`) are now merged into a single `cache.toml`.
-- The new `source` option specifies the source TOML file instead of prepending to `'<toml>:'` to the query string.
+- The new `source` option specifies the source TOML file instead of prepending `'<toml>:'` to the query string.
 - The new `overwrite` option force-updates cached information instead of appending `'!'` to the query string.
 - The new `append` and `source` options provide finer control over the cache behavior.

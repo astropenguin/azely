@@ -1,31 +1,21 @@
 __all__ = ["Time", "TimeDict", "get_time"]
 
-
 # standard library
 from dataclasses import dataclass
-from datetime import timezone as tz
+from datetime import UTC
 from functools import cached_property, partial
 from re import split
+from typing import NotRequired
 from zoneinfo import ZoneInfo
-
 
 # dependencies
 import pandas as pd
 from dateparser import parse
 from dateparser.timezone_parser import StaticTzInfo
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
+
+# submodules
 from .utils import AzelyError, StrPath, cache
-
-
-# type hints
-class TimeDict(TypedDict):
-    """Dictionary of the time information attributes."""
-
-    start: NotRequired[str]
-    stop: NotRequired[str]
-    step: NotRequired[str]
-    timezone: NotRequired[str]
-
 
 # constants
 DEFAULT_START = "00:00 today"
@@ -33,6 +23,15 @@ DEFAULT_STOP = "00:00 tomorrow"
 DEFAULT_STEP = "10min"
 DEFAULT_TIMEZONE = ""
 N_TIME_ARGS = 4
+
+
+class TimeDict(TypedDict):
+    """Dictionary of the time information attributes."""
+
+    start: NotRequired[str]
+    stop: NotRequired[str]
+    step: NotRequired[str]
+    timezone: NotRequired[str]
 
 
 @dataclass(frozen=True)
@@ -87,12 +86,12 @@ class Time:
             stop = stop.replace(tzinfo=start.tzinfo)
 
         return pd.date_range(
-            start=start.astimezone(tz.utc),
-            end=stop.astimezone(tz.utc),
+            start=start.astimezone(UTC),
+            end=stop.astimezone(UTC),
             freq=self.step,
             inclusive="left",
             name=tzname,
-            tz=tz.utc,
+            tz=UTC,
         ).tz_convert(tzinfo)
 
 

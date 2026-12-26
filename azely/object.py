@@ -1,21 +1,26 @@
 __all__ = ["Object", "ObjectDict", "get_object"]
 
-
 # standard library
 from dataclasses import dataclass
 from functools import partial
 from re import split
-
+from typing import NotRequired, Required
 
 # dependencies
 from astropy.coordinates import SkyCoord, get_body, solar_system_ephemeris
 from astropy.time import Time as ObsTime
 from astropy.utils.data import conf
-from typing_extensions import NotRequired, Required, TypedDict
+from typing_extensions import TypedDict
+
+# submodules
 from .utils import AzelyError, StrPath, cache
 
+# constants
+DEFAULT_FRAME = "icrs"
+SOLAR_FRAME = "solar"
+SOLAR_OBJECTS = tuple(solar_system_ephemeris.bodies)
 
-# type hints
+
 class ObjectDict(TypedDict):
     """Dictionary of the object information attributes."""
 
@@ -23,12 +28,6 @@ class ObjectDict(TypedDict):
     longitude: Required[str]
     latitude: Required[str]
     frame: NotRequired[str]
-
-
-# constants
-DEFAULT_FRAME = "icrs"
-SOLAR_FRAME = "solar"
-SOLAR_OBJECTS = tuple(solar_system_ephemeris.bodies)  # type: ignore
 
 
 @dataclass(frozen=True)
@@ -61,17 +60,20 @@ class Object:
             skycoord = get_body(
                 body=self.name,
                 time=obstime,
+                location=obstime.location,
             )
+            # get_body does not keep the location in the returned SkyCoord
+            skycoord.location = obstime.location
         else:
             skycoord = SkyCoord(
                 self.longitude,
                 self.latitude,
                 frame=self.frame,
                 obstime=obstime,
+                location=obstime.location,
             )
 
-        skycoord.location = obstime.location
-        skycoord.info.name = self.name  # type: ignore
+        skycoord.info.name = self.name
         return skycoord
 
 
@@ -123,8 +125,8 @@ def get_object(
         # requiring double-str may be an astropy's issue
         return Object(
             name=query,
-            longitude=str(str(response.data.lon)),  # type: ignore
-            latitude=str(str(response.data.lat)),  # type: ignore
+            longitude=str(str(response.data.lon)),
+            latitude=str(str(response.data.lat)),
             frame=DEFAULT_FRAME,
         )
 

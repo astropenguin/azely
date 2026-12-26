@@ -9,7 +9,7 @@ jobs:
   job:
     name: PyPI
     runs-on: ubuntu-latest
-    container: ghcr.io/astral-sh/uv:python3.12-bookworm
+    container: ghcr.io/astral-sh/uv:python3.12-trixie
     env:
       UV_PROJECT_ENVIRONMENT: /usr/local
     permissions:

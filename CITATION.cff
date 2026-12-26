@@ -10,14 +10,14 @@ type: software
 authors:
   - given-names: Akio
     family-names: Taniguchi
-    email: taniguchi.akio@gmail.com
+    email: mail@taniguchiak.io
     affiliation: Kitami Institute of Technology
     orcid: 'https://orcid.org/0000-0002-9695-6183'
 identifiers:
   - type: doi
     value: 10.5281/zenodo.3680060
 repository-code: 'https://github.com/astropenguin/azely'
-url: 'https://astropenguin.github.io/azely/1.0.0'
+url: 'https://astropenguin.github.io/azely/'
 abstract: Azimuth/elevation calculator for astronomical objects
 keywords:
   - python
@@ -28,5 +28,5 @@ keywords:
   - sidereal-time
   - visibility
 license: MIT
-version: 1.0.0
-date-released: '2025-07-07'
+version: 1.1.0
+date-released: '2026-12-26'

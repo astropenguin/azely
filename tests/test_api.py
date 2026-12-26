@@ -1,12 +1,11 @@
 # standard library
 from io import StringIO
 
-
 # dependencies
 import azely
 import pandas as pd
 from pandas.testing import assert_frame_equal
-
+from pytest import approx, mark
 
 # constants
 data_jst = """\
@@ -93,6 +92,20 @@ UTC,az,el
 2020-02-01 14:00:00+00:00,106.59201684718747,-34.04514139768103
 """
 
+# azimuth and elevation of solar system objects calculated by azely 1.0.0
+data_solar = [
+    (
+        "Sun",
+        [81.910408, 262.680216, 214.631111, 116.986831],
+        [64.912719, 30.210043, -42.297077, -15.753734],
+    ),
+    (
+        "Moon",
+        [88.228942, 20.035496, 281.946517, 227.853468],
+        [-9.989070, 58.547261, 7.775397, -69.702386],
+    ),
+]
+
 
 # test functions
 def test_calc_jst() -> None:
@@ -156,3 +169,26 @@ def test_calc_utc() -> None:
         check_freq=False,
         check_index_type=False,
     )
+
+
+@mark.parametrize("name, az, el", data_solar)
+def test_calc_solar(name: str, az: list[float], el: list[float]) -> None:
+    df = azely.calc(
+        name,
+        "ALMA AOS",
+        "2020-02-01 JST; Tomorrow; 6h",
+        source=None,
+    )
+    assert df.az.tolist() == approx(az, abs=1e-3)
+    assert df.el.tolist() == approx(el, abs=1e-3)
+
+
+def test_calc_altaz() -> None:
+    df = azely.calc(
+        "Test; 135d; 60d; altaz",
+        "ALMA AOS",
+        "2020-02-01 JST; Tomorrow; 6h",
+        source=None,
+    )
+    assert df.az.tolist() == approx([135.0] * 4)
+    assert df.el.tolist() == approx([60.0] * 4)

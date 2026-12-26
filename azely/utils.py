@@ -1,29 +1,25 @@
 __all__ = ["AzelyError", "cache"]
 
-
 # standard library
+from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from dataclasses import asdict
 from functools import wraps
 from inspect import Signature
 from os import PathLike
 from re import search
-from typing import Any, Callable, Iterator, TypeVar, Union
-
+from typing import Any, TypeVar
 
 # dependencies
 from tomlkit import TOMLDocument, dump, load, nl
 
-
-# type hints
-StrPath = Union[PathLike[str], str]
+# type aliases
+StrPath = PathLike[str] | str
 TCallable = TypeVar("TCallable", bound=Callable[..., Any])
 
 
 class AzelyError(Exception):
     """Azely's base exception class."""
-
-    pass
 
 
 def cache(func: TCallable, table: str) -> TCallable:
@@ -42,7 +38,7 @@ def cache(func: TCallable, table: str) -> TCallable:
         source = bound.arguments.get("source", None)
         query = bound.arguments.get("query", None)
 
-        if source is None or query is None or search(sep, query):
+        if source is None or not query or search(sep, query):
             return func(*args, **kwargs)
 
         with sync_toml(source) as doc:
@@ -65,7 +61,7 @@ def cache(func: TCallable, table: str) -> TCallable:
 
 
 @contextmanager
-def sync_toml(toml: StrPath) -> Iterator[TOMLDocument]:
+def sync_toml(toml: StrPath) -> Generator[TOMLDocument, None, None]:
     """Open a TOML file as an updatable tomlkit document."""
     with open(toml, "r") as file:
         yield (doc := load(file))

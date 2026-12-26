@@ -1,28 +1,46 @@
 {
     "name": "azely",
-    "image": "ghcr.io/astral-sh/uv:python3.12-bookworm",
+    "image": "ghcr.io/astral-sh/uv:python3.12-trixie",
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {},
+        "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {}
+    },
     "runArgs": [
         "--name=azely"
     ],
+    "mounts": [
+        "source=claude-azely,target=/root/.claude,type=volume",
+        "source=gh-azely,target=/root/.config/gh,type=volume"
+    ],
     "containerEnv": {
+        "CLAUDE_CONFIG_DIR": "/root/.claude",
         "UV_PROJECT_ENVIRONMENT": "/usr/local"
     },
     "postCreateCommand": "uv sync --frozen",
     "customizations": {
         "vscode": {
             "extensions": [
-                "ms-python.black-formatter",
+                "astral-sh.ty",
+                "charliermarsh.ruff",
                 "ms-python.python",
-                "streetsidesoftware.code-spell-checker",
-                "tamasfe.even-better-toml"
+                "tombi-toml.tombi"
             ],
             "settings": {
-                "files.insertFinalNewline": true,
-                "files.trimTrailingWhitespace": true,
-                "python.analysis.autoImportCompletions": true,
-                "python.languageServer": "Pylance",
+                "python.defaultInterpreterPath": "/usr/local/bin/python",
+                "ruff.importStrategy": "fromEnvironment",
+                "ty.importStrategy": "fromEnvironment",
                 "[python]": {
-                    "editor.defaultFormatter": "ms-python.black-formatter",
+                    "editor.codeActionsOnSave": {
+                        "source.fixAll.ruff": "explicit",
+                        "source.organizeImports.ruff": "explicit"
+                    },
+                    "editor.defaultFormatter": "charliermarsh.ruff",
+                    "editor.formatOnSave": true,
+                    "editor.inlayHints.enabled": "off"
+                },
+                "[toml]": {
+                    "editor.defaultFormatter": "tombi-toml.tombi",
                     "editor.formatOnSave": true
                 }
             }
