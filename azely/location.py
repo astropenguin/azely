@@ -3,6 +3,7 @@ __all__ = ["Location", "LocationDict", "get_location"]
 # standard library
 from dataclasses import dataclass
 from functools import cached_property, partial
+from importlib.metadata import version
 from re import split
 from typing import ClassVar, NotRequired, Required
 from zoneinfo import ZoneInfo
@@ -15,10 +16,12 @@ from ipinfo import getHandler
 from timezonefinder import TimezoneFinder
 from typing_extensions import TypedDict
 
+# submodules
 from .utils import AzelyError, StrPath, cache
 
 # constants
 DEFAULT_ALTITUDE = "0 m"
+USER_AGENT = f"azely/{version('azely')}"
 
 
 class LocationDict(TypedDict):
@@ -122,7 +125,10 @@ def get_location(
         )
 
     if len(args := split(sep, query)) == 1:
-        with conf.set_temp("remote_timeout", timeout):
+        with (
+            conf.set_temp("default_http_user_agent", USER_AGENT),
+            conf.set_temp("remote_timeout", timeout),
+        ):
             response = EarthLocation.of_address(
                 address=query,
                 get_height=bool(google_api),

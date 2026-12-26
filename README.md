@@ -194,6 +194,12 @@ America/Santiago
 [168 rows x 2 columns]
 ```
 
+### Notes on Location Search
+
+Locations are searched by [Nominatim](https://nominatim.org) (data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)) unless the `google_api` option (Google API key) is given.
+Please follow its [usage policy](https://operations.osmfoundation.org/policies/nominatim/): **the limit of one request per second is shared by all Azely users**, and bulk or periodic searches are restricted.
+Searched locations are cached by default, and full location information (`'<name>;<longitude>;<latitude>[;<altitude>]'`) does not need any search.
+
 ## Migration Guide from 0.7.0 to 1.0.0 or later
 
 Azely 1.0.0 includes several breaking changes.
