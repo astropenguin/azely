@@ -10,6 +10,7 @@ import pandas as pd
 from astropy.coordinates import SkyCoord
 from astropy.time import Time as ObsTime
 from typing_extensions import NotRequired, Self, TypedDict
+
 from .consts import AZELY_CACHE
 from .location import Location, LocationDict, get_location
 from .object import Object, ObjectDict, get_object

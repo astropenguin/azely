@@ -10,6 +10,7 @@ from astropy.coordinates import SkyCoord, get_body, solar_system_ephemeris
 from astropy.time import Time as ObsTime
 from astropy.utils.data import conf
 from typing_extensions import NotRequired, Required, TypedDict
+
 from .utils import AzelyError, StrPath, cache
 
 # constants

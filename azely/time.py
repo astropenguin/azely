@@ -12,6 +12,7 @@ import pandas as pd
 from dateparser import parse
 from dateparser.timezone_parser import StaticTzInfo
 from typing_extensions import NotRequired, TypedDict
+
 from .utils import AzelyError, StrPath, cache
 
 # constants

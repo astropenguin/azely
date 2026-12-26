@@ -57,3 +57,6 @@ dev = [
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.ruff.lint.isort]
+known-third-party = ["azely"]

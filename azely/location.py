@@ -14,6 +14,7 @@ from astropy.utils.data import conf
 from ipinfo import getHandler
 from timezonefinder import TimezoneFinder
 from typing_extensions import NotRequired, Required, TypedDict
+
 from .utils import AzelyError, StrPath, cache
 
 # constants

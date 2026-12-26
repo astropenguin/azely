@@ -18,12 +18,7 @@ __version__ = "1.0.0"
 
 
 # dependencies
-from . import api
-from . import consts
-from . import location
-from . import object
-from . import time
-from . import utils
+from . import api, consts, location, object, time, utils
 from .api import AzEl, calc
 from .location import Location, get_location
 from .object import Object, get_object
