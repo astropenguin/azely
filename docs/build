@@ -1,5 +1,8 @@
 #!/bin/bash -eu
 
-sphinx-apidoc -efT -o docs/_apidoc azely
-sphinx-build -a docs docs/_build
-python docs/plot.py
+export LANG=C.UTF-8
+export LC_ALL=C.UTF-8
+
+sphinx-apidoc -efMT -d 2 -o docs/_apidoc azely
+sphinx-build -a -b html docs docs/_build
+sphinx-build -a -b html docs docs/_build/1.1.0
