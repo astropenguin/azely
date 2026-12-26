@@ -27,6 +27,6 @@ templates_path = ["_templates"]
 # options for HTML output
 html_theme = "pydata_sphinx_theme"
 html_theme_options = {
-    "github_url": "https://github.com/deshima-dev/azely",
+    "github_url": "https://github.com/astropenguin/azely",
     "logo": {"text": "Azely"},
 }
