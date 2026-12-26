@@ -20,7 +20,7 @@ import azely
 azely.calc("Sun", "Tokyo").el.plot(ylabel="Elevation (deg)", ylim=(0, 90))
 ```
 
-![one-liner.svg](https://raw.githubusercontent.com/astropenguin/azely/1.1.0/docs/_static/one-liner.svg)
+![one-liner.svg](https://raw.githubusercontent.com/astropenguin/azely/v1.1.0/docs/_static/one-liner.svg)
 
 ## Features
 
@@ -100,7 +100,7 @@ ax.grid(which="both")
 ax.legend()
 ```
 
-![multiple-objects.svg](https://raw.githubusercontent.com/astropenguin/azely/1.1.0/docs/_static/multiple-objects.svg)
+![multiple-objects.svg](https://raw.githubusercontent.com/astropenguin/azely/v1.1.0/docs/_static/multiple-objects.svg)
 
 ## Advanced Usage
 
@@ -134,7 +134,7 @@ ax_lst.xaxis.set_major_formatter(DateFormatter("%H:%M"))
 ax_lst.margins(0)
 ```
 
-![lst-axis.svg](https://raw.githubusercontent.com/astropenguin/azely/1.1.0/docs/_static/lst-axis.svg)
+![lst-axis.svg](https://raw.githubusercontent.com/astropenguin/azely/v1.1.0/docs/_static/lst-axis.svg)
 
 ### Cache and Custom Information
 
