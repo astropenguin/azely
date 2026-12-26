@@ -1,0 +1,20 @@
+azely package
+=============
+
+.. automodule:: azely
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 2
+
+   azely.api
+   azely.consts
+   azely.location
+   azely.object
+   azely.time
+   azely.utils
