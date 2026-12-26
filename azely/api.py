@@ -2,6 +2,7 @@ __all__ = ["AzEl", "calc"]
 
 # standard library
 from dataclasses import replace
+from os import PathLike
 from typing import ClassVar
 
 # dependent packages
@@ -52,7 +53,7 @@ class AzEl(pd.DataFrame):
     el: pd.Series
     """Elevation of the object in degrees."""
 
-    index: pd.DatetimeIndex
+    index: pd.DatetimeIndex  # ty: ignore[incompatible-property-override]
     """Timezone-aware time index (timezone-naive for local sidereal time)."""
 
     location: Location
@@ -150,18 +151,16 @@ def calc(
         Calculated azimuth and elevation of the object in degrees.
 
     """
-    if not isinstance(append, dict):
+    if isinstance(append, bool):
         append = {"location": append, "object": append, "time": append}
 
-    if not isinstance(overwrite, dict):
+    if isinstance(overwrite, bool):
         overwrite = {"location": overwrite, "object": overwrite, "time": overwrite}
 
-    if not isinstance(source, dict):
+    if source is None or isinstance(source, (str, PathLike)):
         source = {"location": source, "object": source, "time": source}
 
-    if isinstance(location, dict):
-        location = Location(**location)
-    elif isinstance(location, str):
+    if isinstance(location, str):
         location = get_location(
             location,
             google_api=google_api,
@@ -172,10 +171,10 @@ def calc(
             overwrite=overwrite.get("location", False),
             source=source.get("location", AZELY_CACHE),
         )
+    elif not isinstance(location, Location):
+        location = Location(**location)
 
-    if isinstance(object, dict):
-        object = Object(**object)
-    elif isinstance(object, str):
+    if isinstance(object, str):
         object = get_object(
             object,
             sep=sep,
@@ -184,10 +183,10 @@ def calc(
             overwrite=overwrite.get("object", False),
             source=source.get("object", AZELY_CACHE),
         )
+    elif not isinstance(object, Object):
+        object = Object(**object)
 
-    if isinstance(time, dict):
-        time = Time(**time)
-    elif isinstance(time, str):
+    if isinstance(time, str):
         time = get_time(
             time,
             sep=sep,
@@ -195,6 +194,9 @@ def calc(
             overwrite=overwrite.get("time", False),
             source=source.get("time", AZELY_CACHE),
         )
+    elif not isinstance(time, Time):
+        time = Time(**time)
+
     time = replace(time, timezone=str(location.timezone))
 
     skycoord = object.skycoord(
@@ -207,8 +209,8 @@ def calc(
     azel = AzEl(
         index=time.index,
         data={
-            "az": skycoord.az,  # type: ignore
-            "el": skycoord.alt,  # type: ignore
+            "az": skycoord.az,
+            "el": skycoord.alt,
         },
     )
     azel.location = location

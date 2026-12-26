@@ -7,7 +7,7 @@ from functools import wraps
 from inspect import Signature
 from os import PathLike
 from re import search
-from typing import Any, Callable, Iterator, TypeVar, Union
+from typing import Any, Callable, Generator, TypeVar, Union
 
 # dependencies
 from tomlkit import TOMLDocument, dump, load, nl
@@ -62,7 +62,7 @@ def cache(func: TCallable, table: str) -> TCallable:
 
 
 @contextmanager
-def sync_toml(toml: StrPath) -> Iterator[TOMLDocument]:
+def sync_toml(toml: StrPath) -> Generator[TOMLDocument, None, None]:
     """Open a TOML file as an updatable tomlkit document."""
     with open(toml, "r") as file:
         yield (doc := load(file))

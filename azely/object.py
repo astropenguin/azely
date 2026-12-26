@@ -15,7 +15,7 @@ from .utils import AzelyError, StrPath, cache
 # constants
 DEFAULT_FRAME = "icrs"
 SOLAR_FRAME = "solar"
-SOLAR_OBJECTS = tuple(solar_system_ephemeris.bodies)  # type: ignore
+SOLAR_OBJECTS = tuple(solar_system_ephemeris.bodies)
 
 
 class ObjectDict(TypedDict):
@@ -68,7 +68,7 @@ class Object:
                 location=obstime.location,
             )
 
-        skycoord.info.name = self.name  # type: ignore
+        skycoord.info.name = self.name
         return skycoord
 
 
@@ -120,8 +120,8 @@ def get_object(
         # requiring double-str may be an astropy's issue
         return Object(
             name=query,
-            longitude=str(str(response.data.lon)),  # type: ignore
-            latitude=str(str(response.data.lat)),  # type: ignore
+            longitude=str(str(response.data.lon)),
+            latitude=str(str(response.data.lat)),
             frame=DEFAULT_FRAME,
         )
 
