@@ -200,12 +200,12 @@ Locations are searched by [Nominatim](https://nominatim.org) (data © [OpenStree
 Please follow its [usage policy](https://operations.osmfoundation.org/policies/nominatim/): **the limit of one request per second is shared by all Azely users**, and bulk or periodic searches are restricted.
 Searched locations are cached by default, and full location information (`'<name>;<longitude>;<latitude>[;<altitude>]'`) does not need any search.
 
-## Migration Guide from 0.7.0 to 1.0.0 or later
+## Migration Guide from 0.7.0 to 1.0.0 or Later
 
 Azely 1.0.0 includes several breaking changes.
 If you are migrating from Azely 0.7.0, please check the following changes.
 
-### The main function and its options have been renamed
+### The Main Function and Its Options Have Been Renamed
 
 - **0.7.0:** `azely.compute(object, site, time, view)`
 - **1.0.0 or later:** `azely.calc(object, location, time)`
@@ -213,12 +213,12 @@ If you are migrating from Azely 0.7.0, please check the following changes.
     - The `view` option has been removed. The timezone is inferred from the `location` or can be specified within the `time`.
     - The default value settings via `config.toml` have been removed.
 
-### The `in_lst` property of the output DataFrame has become a method
+### The `in_lst` Property of the Output DataFrame Has Become a Method
 
 - **0.7.0:** `df.in_lst` (and `df.in_utc`)
 - **1.0.0 or later:** `df.in_lst()` (and `df.in_utc()`)
 
-### The information cache has been totally changed
+### The Information Cache Has Been Totally Changed
 
 - The separate cache TOML files (`objects.toml`, `locations.toml`) are now merged into a single `cache.toml`.
 - The new `source` option specifies the source TOML file instead of prepending `'<toml>:'` to the query string.
