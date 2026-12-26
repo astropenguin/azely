@@ -181,3 +181,14 @@ def test_calc_solar(name: str, az: list[float], el: list[float]) -> None:
     )
     assert df.az.tolist() == approx(az, abs=1e-3)
     assert df.el.tolist() == approx(el, abs=1e-3)
+
+
+def test_calc_altaz() -> None:
+    df = azely.calc(
+        "Test; 135d; 60d; altaz",
+        "ALMA AOS",
+        "2020-02-01 JST; Tomorrow; 6h",
+        source=None,
+    )
+    assert df.az.tolist() == approx([135.0] * 4)
+    assert df.el.tolist() == approx([60.0] * 4)

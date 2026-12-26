@@ -61,6 +61,7 @@ class Object:
                 time=obstime,
                 location=obstime.location,
             )
+            # get_body does not keep the location in the returned SkyCoord
             skycoord.location = obstime.location
         else:
             skycoord = SkyCoord(
