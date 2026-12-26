@@ -61,6 +61,7 @@ class Object:
                 time=obstime,
                 location=obstime.location,
             )
+            skycoord.location = obstime.location
         else:
             skycoord = SkyCoord(
                 self.longitude,
