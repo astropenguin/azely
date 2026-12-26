@@ -99,7 +99,13 @@ class AzEl(pd.DataFrame):
 
     def separation(self, other: Self, /) -> pd.Series:
         """Calculate the separation angle with other object in degrees."""
-        joined = self.join(other, how="outer", lsuffix="_l", rsuffix="_r")
+        joined = self.merge(
+            other,
+            how="outer",
+            left_index=True,
+            right_index=True,
+            suffixes=("_l", "_r"),
+        )
         left = SkyCoord(joined.az_l, joined.el_l, unit="deg", frame="altaz")
         right = SkyCoord(joined.az_r, joined.el_r, unit="deg", frame="altaz")
 
