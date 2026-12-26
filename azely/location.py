@@ -4,7 +4,7 @@ __all__ = ["Location", "LocationDict", "get_location"]
 from dataclasses import dataclass
 from functools import cached_property, partial
 from re import split
-from typing import ClassVar
+from typing import ClassVar, NotRequired, Required
 from zoneinfo import ZoneInfo
 
 # dependencies
@@ -13,7 +13,7 @@ from astropy.units import Quantity
 from astropy.utils.data import conf
 from ipinfo import getHandler
 from timezonefinder import TimezoneFinder
-from typing_extensions import NotRequired, Required, TypedDict
+from typing_extensions import TypedDict
 
 from .utils import AzelyError, StrPath, cache
 

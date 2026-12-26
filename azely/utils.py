@@ -1,26 +1,25 @@
 __all__ = ["AzelyError", "cache"]
 
 # standard library
+from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from dataclasses import asdict
 from functools import wraps
 from inspect import Signature
 from os import PathLike
 from re import search
-from typing import Any, Callable, Generator, TypeVar, Union
+from typing import Any, TypeVar
 
 # dependencies
 from tomlkit import TOMLDocument, dump, load, nl
 
 # type aliases
-StrPath = Union[PathLike[str], str]
+StrPath = PathLike[str] | str
 TCallable = TypeVar("TCallable", bound=Callable[..., Any])
 
 
 class AzelyError(Exception):
     """Azely's base exception class."""
-
-    pass
 
 
 def cache(func: TCallable, table: str) -> TCallable:

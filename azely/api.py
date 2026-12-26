@@ -3,13 +3,13 @@ __all__ = ["AzEl", "calc"]
 # standard library
 from dataclasses import replace
 from os import PathLike
-from typing import ClassVar
+from typing import ClassVar, NotRequired, Self
 
 # dependent packages
 import pandas as pd
 from astropy.coordinates import SkyCoord
 from astropy.time import Time as ObsTime
-from typing_extensions import NotRequired, Self, TypedDict
+from typing_extensions import TypedDict
 
 from .consts import AZELY_CACHE
 from .location import Location, LocationDict, get_location

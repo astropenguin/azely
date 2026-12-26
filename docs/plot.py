@@ -6,7 +6,7 @@ from matplotlib.dates import DateFormatter
 
 def plot_one_liner() -> None:
     """Plot an example of one-liner."""
-    fig, ax = plt.subplots(figsize=(12, 4))
+    fig, _ = plt.subplots(figsize=(12, 4))
 
     azely.calc("Sun", "Tokyo", "2025-07-07", source=None).el.plot(
         ylabel="Elevation (deg)",

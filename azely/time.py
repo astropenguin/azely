@@ -2,16 +2,17 @@ __all__ = ["Time", "TimeDict", "get_time"]
 
 # standard library
 from dataclasses import dataclass
-from datetime import timezone as tz
+from datetime import UTC
 from functools import cached_property, partial
 from re import split
+from typing import NotRequired
 from zoneinfo import ZoneInfo
 
 # dependencies
 import pandas as pd
 from dateparser import parse
 from dateparser.timezone_parser import StaticTzInfo
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 from .utils import AzelyError, StrPath, cache
 
@@ -84,12 +85,12 @@ class Time:
             stop = stop.replace(tzinfo=start.tzinfo)
 
         return pd.date_range(
-            start=start.astimezone(tz.utc),
-            end=stop.astimezone(tz.utc),
+            start=start.astimezone(UTC),
+            end=stop.astimezone(UTC),
             freq=self.step,
             inclusive="left",
             name=tzname,
-            tz=tz.utc,
+            tz=UTC,
         ).tz_convert(tzinfo)
 
 

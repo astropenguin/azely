@@ -4,12 +4,13 @@ __all__ = ["Object", "ObjectDict", "get_object"]
 from dataclasses import dataclass
 from functools import partial
 from re import split
+from typing import NotRequired, Required
 
 # dependencies
 from astropy.coordinates import SkyCoord, get_body, solar_system_ephemeris
 from astropy.time import Time as ObsTime
 from astropy.utils.data import conf
-from typing_extensions import NotRequired, Required, TypedDict
+from typing_extensions import TypedDict
 
 from .utils import AzelyError, StrPath, cache
 
