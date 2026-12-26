@@ -2,6 +2,7 @@
     "name": "azely",
     "image": "ghcr.io/astral-sh/uv:python3.12-trixie",
     "features": {
+        "ghcr.io/devcontainers/features/node:1": {},
         "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
         "ghcr.io/devcontainers/features/github-cli:1": {}
     },
@@ -20,12 +21,9 @@
     "customizations": {
         "vscode": {
             "extensions": [
-                "anthropic.claude-code",
                 "astral-sh.ty",
                 "charliermarsh.ruff",
-                "github.vscode-pull-request-github",
                 "ms-python.python",
-                "streetsidesoftware.code-spell-checker",
                 "tombi-toml.tombi"
             ],
             "settings": {
