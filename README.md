@@ -17,7 +17,7 @@ For example, calculating and plotting the elevation of the Sun in Tokyo today ca
 ```python
 import azely
 
-azely.calc('Sun', 'Tokyo').el.plot(ylabel='Elevation (deg)', ylim=(0, 90))
+azely.calc("Sun", "Tokyo").el.plot(ylabel="Elevation (deg)", ylim=(0, 90))
 ```
 
 ![one-liner.svg](https://raw.githubusercontent.com/astropenguin/azely/1.0.0/docs/_static/one-liner.svg)
@@ -60,7 +60,7 @@ Parameter | Format and Description | Examples
 ```python
 import azely
 
-df = azely.calc('Sun', 'Tokyo', '2025-07-07 00:00 JST; in 12 hours; 1h')
+df = azely.calc("Sun", "Tokyo", "2025-07-07 00:00 JST; in 12 hours; 1h")
 print(df)
 ```
 
@@ -89,14 +89,14 @@ import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots(figsize=(12, 4))
 
-for obj in ('Sun', 'Sgr A*', 'M87', 'M104', 'Cen A'):
-    df = azely.calc(obj, 'ALMA AOS', '2017 April 11 UTC')
+for obj in ("Sun", "Sgr A*", "M87", "M104", "Cen A"):
+    df = azely.calc(obj, "ALMA AOS", "2017 April 11 UTC")
     df.el.plot(ax=ax, label=df.object.name)
 
-ax.set_title(f'Location: {df.location.name}')
-ax.set_ylabel('Elevation (deg)')
+ax.set_title(f"Location: {df.location.name}")
+ax.set_ylabel("Elevation (deg)")
 ax.set_ylim(0, 90)
-ax.grid(which='both')
+ax.grid(which="both")
 ax.legend()
 ```
 
@@ -117,20 +117,20 @@ from matplotlib.dates import DateFormatter
 fig, ax_jst = plt.subplots(figsize=(12, 4))
 ax_lst = ax_jst.twiny()
 
-for obj in ('M78', 'M87'):
-    df = azely.calc(obj, 'Tokyo', '2025-07-07')
+for obj in ("M78", "M87"):
+    df = azely.calc(obj, "Tokyo", "2025-07-07")
     df.el.plot(ax=ax_jst, label=df.object.name)
 
-ax_jst.set_title(f'Location: {df.location.name}')
-ax_jst.set_ylabel('Elevation (deg)')
+ax_jst.set_title(f"Location: {df.location.name}")
+ax_jst.set_ylabel("Elevation (deg)")
 ax_jst.set_ylim(0, 90)
-ax_jst.grid(which='both')
+ax_jst.grid(which="both")
 ax_jst.legend()
 ax_jst.margins(0)
 
 # plot invisible elevation for the LST axis
 df.in_lst().el.plot(ax=ax_lst, alpha=0)
-ax_lst.xaxis.set_major_formatter(DateFormatter('%H:%M'))
+ax_lst.xaxis.set_major_formatter(DateFormatter("%H:%M"))
 ax_lst.margins(0)
 ```
 
@@ -172,7 +172,7 @@ step = "1h"
 ```python
 import azely
 
-df = azely.calc('GC', 'ASTE', 'Weekly', source='user.toml')
+df = azely.calc("GC", "ASTE", "Weekly", source="user.toml")
 print(df)
 ```
 
