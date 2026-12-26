@@ -17,7 +17,7 @@ __all__ = [
 __version__ = "1.1.0"
 
 
-# dependencies
+# submodules
 from . import api, consts, location, object, time, utils
 from .api import AzEl, calc
 from .location import Location, get_location

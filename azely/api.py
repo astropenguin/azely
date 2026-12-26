@@ -5,12 +5,13 @@ from dataclasses import replace
 from os import PathLike
 from typing import ClassVar, NotRequired, Self
 
-# dependent packages
+# dependencies
 import pandas as pd
 from astropy.coordinates import SkyCoord
 from astropy.time import Time as ObsTime
 from typing_extensions import TypedDict
 
+# submodules
 from .consts import AZELY_CACHE
 from .location import Location, LocationDict, get_location
 from .object import Object, ObjectDict, get_object
