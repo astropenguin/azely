@@ -60,3 +60,6 @@ build-backend = "hatchling.build"
 
 [tool.ruff.lint.isort]
 known-third-party = ["azely"]
+
+[tool.uv.dependency-groups]
+dev = { requires-python = ">=3.11.5" }
