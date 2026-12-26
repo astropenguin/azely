@@ -2,13 +2,15 @@
     "name": "azely",
     "image": "ghcr.io/astral-sh/uv:python3.12-trixie",
     "features": {
-        "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+        "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {}
     },
     "runArgs": [
         "--name=azely"
     ],
     "mounts": [
-        "source=claude-azely,target=/root/.claude,type=volume"
+        "source=claude-azely,target=/root/.claude,type=volume",
+        "source=gh-azely,target=/root/.config/gh,type=volume"
     ],
     "containerEnv": {
         "CLAUDE_CONFIG_DIR": "/root/.claude",
